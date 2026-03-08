@@ -43,6 +43,7 @@ export interface BaseElement {
 
 export interface EllipseElement extends BaseElement {
   type: "ellipse"
+
   radiusX: number
   radiusY: number
 } 
@@ -56,11 +57,13 @@ export interface RectangleElement extends BaseElement {
 
 export interface PencilElement extends BaseElement {
   type: "pencil",
+
   points: number[]
 }
 
 export interface DiamondElement extends BaseElement {
   type: "diamond"
+  
   width: number
   height: number
 }
@@ -73,6 +76,8 @@ export interface LineElement extends BaseElement {
 
 export interface ArrowElement extends BaseElement {
   type: "arrow"
+
+  points: number[]
 }
 
 export type ToolItem = {

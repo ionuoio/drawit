@@ -3,6 +3,8 @@ import  {rectangleTool} from "./rectangleTool"
 import { ellipseTool } from "./ellipseTool";
 import type { BaseToolHandler } from "./BaseToolHandler";
 import { pencilTool } from "./pencilTool";
+import { LineTool } from "./LineTool";
+import { ArrowTool } from "./ArrowTool";
 
 
 // 定义一个空的 Handler 模板，避免写重复的 undefined
@@ -18,8 +20,8 @@ export const toolHandlers: Record<Tool, BaseToolHandler> = {
   pointer: emptyHandler,
   drag: emptyHandler,
   diamond: emptyHandler,
-  arrow: emptyHandler,
-  line: emptyHandler,
+  arrow: ArrowTool,
+  line: LineTool,
   pencil: pencilTool,
   text: emptyHandler,
   image: emptyHandler,
