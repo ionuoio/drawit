@@ -1,10 +1,11 @@
-import  { useState } from 'react';
+import  { useState, useMemo } from 'react';
 import MenuButton from './layout/MenuButton';
 import Toolbar from './layout/ToolBar';
 import BottomControls from './layout/BottonControls';
 import CanvasBoard from './layout/CanvasBoard';
 import type { Tool } from './element/element';
 import type { BoardElement } from './element/element';
+import type { text } from './type';
 
 
 function App() {
@@ -15,16 +16,19 @@ function App() {
   const [elements, setElements] = useState<BoardElement[]>([]);
   const [drawingElement, setDrawingElement] = useState<BoardElement|null>(null);
 
+  const [editingText, setEditingText] = useState<text|null>(null)
 
-const toolContext = {
-  startPos,
-  setStartPos,
-  elements,
-  setElements,
-  drawingElement,
-  setDrawingElement,
-  activeTool
-}
+const toolContext = useMemo(() => ({
+    startPos,
+    setStartPos,
+    elements,
+    setElements,
+    drawingElement,
+    setDrawingElement,
+    activeTool,
+    editingText,
+    setEditingText
+  }), [startPos, elements, drawingElement, activeTool, editingText]);
 
   return (
     <div className="min-h-screen bg-gray-50 relative">

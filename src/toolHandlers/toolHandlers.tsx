@@ -5,6 +5,7 @@ import type { BaseToolHandler } from "./BaseToolHandler";
 import { pencilTool } from "./pencilTool";
 import { LineTool } from "./LineTool";
 import { ArrowTool } from "./ArrowTool";
+import { TextTool } from "./TextTool";
 
 
 // 定义一个空的 Handler 模板，避免写重复的 undefined
@@ -23,7 +24,7 @@ export const toolHandlers: Record<Tool, BaseToolHandler> = {
   arrow: ArrowTool,
   line: LineTool,
   pencil: pencilTool,
-  text: emptyHandler,
+  text: TextTool,
   image: emptyHandler,
   eraser: emptyHandler
 };

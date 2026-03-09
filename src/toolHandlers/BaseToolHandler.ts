@@ -1,6 +1,7 @@
 import type { BoardElement } from "../element/element";
 import type { Tool } from "../element/element";
 import Konva from 'konva';
+import type { text } from "../type";
 
 export type ToolContext = {
   startPos: { x: number; y: number } | null;
@@ -13,6 +14,10 @@ export type ToolContext = {
   setDrawingElement: React.Dispatch<React.SetStateAction<BoardElement | null>>;
 
   activeTool: Tool
+  
+  editingText: text | null
+  setEditingText: React.Dispatch<React.SetStateAction<text | null>>;
+  
 };
 
 export type BaseToolHandler = {

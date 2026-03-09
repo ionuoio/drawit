@@ -20,6 +20,7 @@ export type BoardElement =
 | DiamondElement
 | LineElement
 | ArrowElement
+| TextElement
 
 export type ElementType =
   | "rectangle"
@@ -28,6 +29,7 @@ export type ElementType =
   | "diamond"
   | "line"
   | "arrow"
+  | "text"
 
 
 export interface BaseElement {
@@ -78,6 +80,16 @@ export interface ArrowElement extends BaseElement {
   type: "arrow"
 
   points: number[]
+}
+
+export interface TextElement extends BaseElement {
+  type: "text"
+
+  text: string
+  fontSize: 25
+
+
+
 }
 
 export type ToolItem = {

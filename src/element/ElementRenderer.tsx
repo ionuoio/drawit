@@ -6,6 +6,7 @@ import { Ellipse } from './Ellipse';
 import { Pencil } from './Pencil'; 
 import { Line } from './Line';
 import { Arrow } from './Arrow';
+import { Text } from './Text';
 
 export const ElementRenderer = ({ element }: { element: BoardElement }) => {
   // 这里通过 switch 进行类型收窄 (Type Narrowing)
@@ -23,6 +24,9 @@ export const ElementRenderer = ({ element }: { element: BoardElement }) => {
     
     case 'arrow':
       return <Arrow element={element}/>;
+
+    case 'text':
+      return <Text element={element}/>;
   
     default:
       return null;
