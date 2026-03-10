@@ -14,5 +14,6 @@ export const Rectangle = ({ element, isSelected }: { element: RectangleElement, 
     height={element.height}
     stroke={stroke}
     strokeWidth={isSelected ? 2 : 1} // 顺便加个粗，视觉更明显
+    draggable={isSelected}
   />
 )};

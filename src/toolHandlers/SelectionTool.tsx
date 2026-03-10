@@ -14,11 +14,13 @@ export const SelectionTool: BaseToolHandler = {
       ctx.setSelectedId(id)
     },
 
-    onMouseMove(e, ctx) {
-       return;
-    },
+    onDragEnd(e, ctx) {
+        const node = e.target
+        const id  = node.id();
 
-    onMouseUp(e, ctx) {
-        return;
+        const {x, y} = node.position();
+
+        ctx.setElements(prev=>prev.map(el => el.id === id ? {...el, x: x, y: y} : el))
+        
     },
 }

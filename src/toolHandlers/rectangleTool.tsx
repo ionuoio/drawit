@@ -57,5 +57,7 @@ export const rectangleTool: BaseToolHandler = {
 
     ctx.setDrawingElement(null)
     ctx.setStartPos(null)
-  }
+  },
+  
+
 }

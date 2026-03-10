@@ -1,10 +1,12 @@
-import { Stage, Layer } from 'react-konva';
+import { Stage, Layer, Transformer } from 'react-konva';
 import Konva from "konva"
 import type { BoardElement, Tool, TextElement } from '../element/element';
 
 import { ElementRenderer } from '../element/ElementRenderer'; 
 import { toolHandlers} from "../toolHandlers/toolHandlers"
 import type { ToolContext } from '../toolHandlers/BaseToolHandler';
+
+import { useEffect, useRef } from 'react';
 
 interface Props {
   elements: BoardElement[]
@@ -19,6 +21,21 @@ export default function CanvasBoard ({
   activeTool,
   ctx
 }: Props){
+
+const transformerRef = useRef<any>(null)
+
+useEffect(()=>{
+  const stage = transformerRef.current?.getStage();
+
+  if(!stage) return;
+
+  const selectedNode = stage.findOne(`#${ctx.selectedId}`)
+
+  if(selectedNode) {
+    transformerRef.current.nodes([selectedNode])
+    transformerRef.current.getLayer()?.batchDraw()
+  }
+},[ctx.selectedId])
 
 const allElements = drawingElement
     ? [...elements, drawingElement]
@@ -44,6 +61,15 @@ const handleMouseUp = (e: Konva.KonvaEventObject<MouseEvent>) => {
   handler.onMouseUp?.(e, ctx)
 }
 
+const handelDragEnd = (e: Konva.KonvaEventObject<MouseEvent>) => {
+  if (ctx.editingText) return
+  handler.onDragEnd?.(e, ctx);
+}
+
+const handelTransformEnd = (e: Konva.KonvaEventObject<MouseEvent>) => {
+  if (ctx.editingText) return
+  handler.onTransformEnd?.(e, ctx);
+}
 
 function finishText(){
   console.log("finishText!")
@@ -54,6 +80,7 @@ function finishText(){
   }
 
   console.log(ctx.elements)
+
   const textElement:TextElement = {
       id: crypto.randomUUID(),
       type: "text",
@@ -73,6 +100,8 @@ function finishText(){
 }
 console.log("render", ctx.editingText)
 
+
+
     return (
                 <div 
                   className="relative w-full h-full overflow-hidden bg-gray-50"
@@ -83,9 +112,14 @@ console.log("render", ctx.editingText)
                       onMouseDown={handleMouseDown}
                       onMouseMove={handleMouseMove}
                       onMouseUp={handleMouseUp}
+                      onDragEnd={handelDragEnd}
                   >
                     <Layer>
-                      {allElements?.map(element=>(<ElementRenderer key={element.id} element={element} selectedId= {ctx.selectedId}/>))}
+                      {allElements?.map(element=>(
+                        <ElementRenderer key={element.id} element={element} selectedId= {ctx.selectedId}/>
+                        )
+                      )}
+                      <Transformer ref={transformerRef}/>
                     </Layer>
                   </Stage>
 

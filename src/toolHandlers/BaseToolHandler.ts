@@ -20,6 +20,11 @@ export type ToolContext = {
 
   selectedId: string | null;
   setSelectedId: React.Dispatch<React.SetStateAction<string | null>>;
+
+  updateElementById : (
+    id: string,
+    patch: Partial<Omit<BoardElement, "id" | "type" >> 
+  )=>void;
   
 };
 
@@ -27,4 +32,6 @@ export type BaseToolHandler = {
     onMouseDown?: (e:Konva.KonvaEventObject<MouseEvent>, ctx: ToolContext)=>void
     onMouseMove?: (e:Konva.KonvaEventObject<MouseEvent>, ctx: ToolContext)=>void
     onMouseUp?: (e:Konva.KonvaEventObject<MouseEvent>, ctx: ToolContext)=>void
+    onDragEnd?: (e:Konva.KonvaEventObject<MouseEvent>, ctx: ToolContext)=>void
+    onTransformEnd?: (e:Konva.KonvaEventObject<MouseEvent>, ctx: ToolContext)=>void
 }

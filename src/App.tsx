@@ -20,6 +20,18 @@ function App() {
 
   const [selectedId, setSelectedId] = useState<string|null>(null)
 
+  const updateElementById = (
+    id: string,  
+    patch: Partial<Omit<BoardElement, "id" | "type">>) => {
+    setElements(prev => 
+      prev.map(el => 
+        el.id === id 
+          ? {...el, ...patch }
+          : el
+      )
+    )
+}
+
 const toolContext = useMemo(() => ({
     startPos,
     setStartPos,
@@ -31,7 +43,8 @@ const toolContext = useMemo(() => ({
     editingText,
     setEditingText,
     selectedId, 
-    setSelectedId
+    setSelectedId,
+    updateElementById 
   }), [startPos, elements, drawingElement, activeTool, editingText, selectedId]);
 
   return (
