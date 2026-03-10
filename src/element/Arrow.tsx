@@ -1,7 +1,7 @@
 import { Arrow as KnovaArrow } from "react-konva";
 import type{ ArrowElement } from "./element";
 
-export const Arrow = ({element}:{element : ArrowElement}) => (
+export const Arrow = ({element, isSelected}:{element : ArrowElement, isSelected: boolean}) => (
   <KnovaArrow 
       points={element.points}
       stroke={element.stroke}

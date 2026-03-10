@@ -85,7 +85,7 @@ console.log("render", ctx.editingText)
                       onMouseUp={handleMouseUp}
                   >
                     <Layer>
-                      {allElements?.map(element=>(<ElementRenderer key={element.id} element={element}/>))}
+                      {allElements?.map(element=>(<ElementRenderer key={element.id} element={element} selectedId= {ctx.selectedId}/>))}
                     </Layer>
                   </Stage>
 

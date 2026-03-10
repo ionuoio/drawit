@@ -2,7 +2,7 @@ import { Line } from "react-konva";
 import type { PencilElement } from "./element";
 
 
-export const Pencil = ({ element }: { element: PencilElement }) => {
+export const Pencil = ({ element, isSelected }: { element: PencilElement, isSelected: boolean}) => {
   return (
     <Line
       points={element.points}

@@ -1,7 +1,7 @@
 import { Ellipse as KonvaEllipse } from 'react-konva';
 import type { EllipseElement } from './element'; 
 
-export const Ellipse = ({ element }: { element: EllipseElement }) => (
+export const Ellipse = ({ element, isSelected }: { element: EllipseElement, isSelected: boolean }) => (
   <KonvaEllipse
     x={element.x}
     y={element.y}

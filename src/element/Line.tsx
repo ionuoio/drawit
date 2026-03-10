@@ -1,7 +1,7 @@
 import { Line as KnovaLine } from "react-konva";
 import type{ LineElement } from "./element";
 
-export const Line = ({element}:{element : LineElement}) => (
+export const Line = ({element, isSelected}:{element : LineElement, isSelected: boolean}) => (
   <KnovaLine
       points={element.points}
       stroke={element.stroke}

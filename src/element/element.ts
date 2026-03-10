@@ -1,7 +1,7 @@
 import type {LucideIcon} from 'lucide-react'
 
 export type Tool =
-| "pointer"
+| "selection"
 | "drag"
 | "rectangle"
 | "diamond"

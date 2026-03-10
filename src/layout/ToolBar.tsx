@@ -4,7 +4,7 @@ import type { Tool } from '../element/element';
 
 const tools = [
         { icon: Lock, id: 'lock' },
-        { icon: MousePointer2, id: 'pointer' },
+        { icon: MousePointer2, id: 'selection' },
         { icon: Hand, id: 'drag' },
         { icon: Square, id: 'rectangle' },
         { icon: Diamond, id: 'diamond' },

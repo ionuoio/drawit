@@ -13,10 +13,13 @@ export type ToolContext = {
   drawingElement: BoardElement | null;
   setDrawingElement: React.Dispatch<React.SetStateAction<BoardElement | null>>;
 
-  activeTool: Tool
+  activeTool: Tool;
   
-  editingText: text | null
+  editingText: text | null;
   setEditingText: React.Dispatch<React.SetStateAction<text | null>>;
+
+  selectedId: string | null;
+  setSelectedId: React.Dispatch<React.SetStateAction<string | null>>;
   
 };
 

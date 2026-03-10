@@ -9,7 +9,7 @@ import type { text } from './type';
 
 
 function App() {
-  const [activeTool, setActiveTool] = useState<Tool>("pointer");
+  const [activeTool, setActiveTool] = useState<Tool>("selection");
 
   const [startPos, setStartPos] = useState<{x:number,y:number}|null>(null)
 
@@ -17,6 +17,8 @@ function App() {
   const [drawingElement, setDrawingElement] = useState<BoardElement|null>(null);
 
   const [editingText, setEditingText] = useState<text|null>(null)
+
+  const [selectedId, setSelectedId] = useState<string|null>(null)
 
 const toolContext = useMemo(() => ({
     startPos,
@@ -27,8 +29,10 @@ const toolContext = useMemo(() => ({
     setDrawingElement,
     activeTool,
     editingText,
-    setEditingText
-  }), [startPos, elements, drawingElement, activeTool, editingText]);
+    setEditingText,
+    selectedId, 
+    setSelectedId
+  }), [startPos, elements, drawingElement, activeTool, editingText, selectedId]);
 
   return (
     <div className="min-h-screen bg-gray-50 relative">
