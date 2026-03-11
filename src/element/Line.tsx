@@ -3,6 +3,10 @@ import type{ LineElement } from "./element";
 
 export const Line = ({element, isSelected}:{element : LineElement, isSelected: boolean}) => (
   <KnovaLine
+      id={element.id}
+      x={element.x}
+      y={element.y}
+      draggable={isSelected}
       points={element.points}
       stroke={element.stroke}
       strokeWidth={2}

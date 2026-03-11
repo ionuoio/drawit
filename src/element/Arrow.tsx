@@ -3,6 +3,10 @@ import type{ ArrowElement } from "./element";
 
 export const Arrow = ({element, isSelected}:{element : ArrowElement, isSelected: boolean}) => (
   <KnovaArrow 
+      id={element.id}
+      x={element.x}
+      y={element.y}
+      draggable={isSelected}
       points={element.points}
       stroke={element.stroke}
       strokeWidth={2}

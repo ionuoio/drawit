@@ -35,29 +35,20 @@ function translateElement(
         case "pencil":
             return {
                 ...el,
-                points: el.points.map((p,i)=>
-                i%2===0
-                    ? p+dx
-                    : p+dy
-                )
+                x: el.x + dx,
+                y: el.y + dy
             }
         case "line":
             return {
                 ...el,
-                points: el.points.map((p,i)=>
-                i%2===0
-                    ? p+dx
-                    : p+dy
-                )
+                x: el.x + dx,
+                y: el.y + dy
             }
         case "arrow":
             return {
                 ...el,
-                points: el.points.map((p,i)=>
-                i%2===0
-                    ? p+dx
-                    : p+dy
-                )
+                x: el.x + dx,
+                y: el.y + dy
             }
         // case "text":
         // case "diamond"
