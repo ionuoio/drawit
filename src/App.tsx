@@ -22,11 +22,11 @@ function App() {
 
   const updateElementById = (
     id: string,  
-    patch: Partial<Omit<BoardElement, "id" | "type">>) => {
+    updater: (el:BoardElement)=>BoardElement) => {
     setElements(prev => 
       prev.map(el => 
         el.id === id 
-          ? {...el, ...patch }
+          ? updater(el)
           : el
       )
     )

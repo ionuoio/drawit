@@ -23,7 +23,7 @@ export type ToolContext = {
 
   updateElementById : (
     id: string,
-    patch: Partial<Omit<BoardElement, "id" | "type" >> 
+    updater: (el: BoardElement) => BoardElement
   )=>void;
   
 };

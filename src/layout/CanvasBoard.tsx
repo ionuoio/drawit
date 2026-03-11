@@ -25,16 +25,23 @@ export default function CanvasBoard ({
 const transformerRef = useRef<any>(null)
 
 useEffect(()=>{
-  const stage = transformerRef.current?.getStage();
+  const tr = transformerRef.current;
+  if(!tr) return;
 
+  const stage = transformerRef.current?.getStage();
   if(!stage) return;
 
-  const selectedNode = stage.findOne(`#${ctx.selectedId}`)
-
-  if(selectedNode) {
-    transformerRef.current.nodes([selectedNode])
-    transformerRef.current.getLayer()?.batchDraw()
+  if(ctx.selectedId){
+    const selectedNode = stage.findOne(`#${ctx.selectedId}`)
+    if(selectedNode) {
+      tr.nodes([selectedNode])
+    } else {
+      tr.nodes([])
+  } 
+  }else {
+    tr.nodes([])
   }
+  tr.getLayer()?.batchDraw()
 },[ctx.selectedId])
 
 const allElements = drawingElement
