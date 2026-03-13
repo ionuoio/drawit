@@ -10,8 +10,8 @@ export const pencilTool: BaseToolHandler = {
        const element: PencilElement = {
         id: Date.now().toString(),
         type: "pencil",
-        x: pos.x,
-        y: pos.y,
+        x: 0,
+        y: 0,
         stroke: "black",
         points: [pos.x, pos.y]
        }

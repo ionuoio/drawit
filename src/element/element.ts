@@ -38,6 +38,11 @@ export interface BaseElement {
 
   x: number
   y: number
+
+  scaleX: number
+  scaleY: number
+
+  rotation: number
   
   stroke: string
 

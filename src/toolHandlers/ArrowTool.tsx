@@ -27,8 +27,8 @@ export const ArrowTool: BaseToolHandler = {
         const element: ArrowElement = {
             id: ctx.drawingElement?.id || Date.now().toString(),
             type: "arrow",
-            x: startPos.x,
-            y: startPos.y,
+            x: 0,
+            y: 0,
             stroke: "black",
             // 保持 points 只有四个值：[起点X, 起点Y, 当前末尾X, 当前末尾Y]
             points: [startPos.x, startPos.y, pos.x, pos.y]

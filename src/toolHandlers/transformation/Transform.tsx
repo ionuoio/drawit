@@ -1,4 +1,5 @@
 import type { BoardElement } from "../../element/element"
+import {rotatePoint} from "../../util/rotatePoint"
 
 type Transform = 
 | {
@@ -13,12 +14,18 @@ type Transform =
     originX:number
     originY:number
   }
+| {
+    type: "rotate"
+    angle: number
+    originX: number
+    originY: number
+}
 
 function translateElement(
     el: BoardElement,
     dx:number,
     dy:number
-):BoardElement | null{
+):BoardElement {
     switch(el.type){
         case "ellipse":
             return {
@@ -50,12 +57,23 @@ function translateElement(
                 x: el.x + dx,
                 y: el.y + dy
             }
-        // case "text":
-        // case "diamond"
+         case "text":
+            return {
+                ...el,
+                x: el.x + dx,
+                y: el.y + dy
+            }
+         case "diamond":
+            return {
+                ...el,
+                x: el.x + dx,
+                y: el.y + dy
+            }
          default:
-      return null;
+      return el;
     }
 }
+
 
 function scaleElement(
     el: BoardElement,
@@ -63,7 +81,7 @@ function scaleElement(
     scaleY: number,
     ox: number,
     oy:number
-):BoardElement | null {
+):BoardElement  {
     switch(el.type) {
         case "ellipse":
             return {
@@ -107,18 +125,67 @@ function scaleElement(
                 return origin + (p-origin)*scale
                 })
             }
-        // case "text":
-        // case "diamond"
+        //  case "text": ?后面想想怎么缩放文本框
+
+         case "diamond":
+            return {
+                ...el,
+                width: el.width * scaleX,
+                height: el.height * scaleY
+            }
+
          default:
-        return null;
+        return el;
     }
 
+}
+
+function rotateElement(
+    el: BoardElement,
+    angle: number,
+    ox: number,
+    oy:number
+):BoardElement {
+    switch(el.type) {
+        // case "ellipse":
+        case "rectangle":
+            return {
+                ...el,
+                rotation: (el.rotation ?? 0) + angle
+            }
+
+        case "pencil":
+            {
+                const newPoints = [];
+
+                for(let i=0;i<el.points.length;i+=2){
+                    const x = el.points[i];
+                    const y = el.points[i+1];
+
+                    const p = rotatePoint(x,y,angle,ox,oy);
+
+                    newPoints.push(p.x,p.y);
+                }
+
+                return {
+                    ...el,
+                    points:newPoints
+                }
+            }
+            
+        // case "diamond":
+        // case "line":
+        // case "arrow":
+        // case "text":
+         default:
+        return el;
+    }
 }
 
 export function tranformElement(
     element: BoardElement,
     transform: Transform
-  ):BoardElement | null {
+  ):BoardElement {
     switch(transform.type) {
         case "translate":
             return translateElement(element,transform.dx,transform.dy)
@@ -127,6 +194,13 @@ export function tranformElement(
                 element,
                 transform.scaleX,
                 transform.scaleY,
+                transform.originX,
+                transform.originY
+            )
+        case "rotate":
+            return rotateElement(
+                element,
+                transform.angle,
                 transform.originX,
                 transform.originY
             )

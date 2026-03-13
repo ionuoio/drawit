@@ -93,6 +93,9 @@ function finishText(){
       type: "text",
       x: editingText.x,
       y: editingText.y,
+      scaleX: 1,
+      scaleY: 1,
+      rotation: 0,
       text: editingText.text,
       fontSize: 25,
       stroke: "black"
@@ -126,7 +129,9 @@ console.log("render", ctx.editingText)
                         <ElementRenderer key={element.id} element={element} selectedId= {ctx.selectedId}/>
                         )
                       )}
-                      <Transformer ref={transformerRef}/>
+                      <Transformer 
+                        ref={transformerRef}
+                        onTransformEnd={handelTransformEnd}/>
                     </Layer>
                   </Stage>
 
