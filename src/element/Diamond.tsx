@@ -8,6 +8,9 @@ type DiamondProps = {
     id: string,
     x: number,
     y: number,
+    scaleX: number,
+    scaleY: number,
+    rotation: number,
     width: number,
     height: number,
     stroke?: string,
@@ -20,6 +23,9 @@ const DiamondShape: React.FC<DiamondProps> = ({
     y,
     width,
     height,
+    scaleX,
+    scaleY,
+    rotation,
     stroke = "black",
     draggable = false,
 }) => {
@@ -30,6 +36,9 @@ const DiamondShape: React.FC<DiamondProps> = ({
             y={y}
             width={width}
             height={height}
+            scaleX={scaleX}
+            scaleY={scaleY}
+            rotation={rotation}
             stroke={stroke}
             draggable={draggable}
             sceneFunc={(ctx: Konva.Context, shape: Konva.Shape) => {
@@ -51,6 +60,9 @@ export function Diamond({ element, isSelected }: { element: DiamondElement, isSe
           id={element.id}
           x={element.x}
           y={element.y}
+          scaleX={element.scaleX}
+          scaleY={element.scaleY}
+          rotation={element.rotation}
           width={element.width}
           height={element.height}
           stroke={element.stroke}

@@ -3,23 +3,24 @@ import type { BaseToolHandler } from "./BaseToolHandler";
 
 export const SelectionTool: BaseToolHandler = {
     onMouseDown(e, ctx) {
-      const shape = e.target;
+      const target = e.target
+      const stage = target.getStage()
 
-      console.log("shape : ", shape , " target: ", e.target.getStage())
-
-      if(shape===e.target.getStage()) {
+      // 点击空白
+      if(target === stage){
         ctx.setSelectedId(null)
         return
       }
 
-      // 点击 transformer 或 anchor
-      if(shape.getParent()?.className === "Transformer"){
+      // 点击 transformer handle
+      if(target.getParent()?.className === "Transformer"){
         return
       }
 
-      const id = shape.id();
+      const id = target.id()
 
-      console.log("selected shape id :" , id);
+      if(!id) return
+
       ctx.setSelectedId(id)
     },
 
