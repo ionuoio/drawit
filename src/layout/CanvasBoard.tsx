@@ -6,6 +6,8 @@ import { ElementRenderer } from '../element/ElementRenderer';
 import { toolHandlers} from "../toolHandlers/toolHandlers"
 import type { ToolContext } from '../toolHandlers/BaseToolHandler';
 
+import { Rectangle } from '../element/Rectangle';
+
 import { useEffect, useRef } from 'react';
 
 interface Props {
@@ -25,24 +27,22 @@ export default function CanvasBoard ({
 const transformerRef = useRef<any>(null)
 
 useEffect(()=>{
+  console.log("selectionIds:", ctx.selection?.selectionIds)
   const tr = transformerRef.current;
+
   if(!tr) return;
 
   const stage = transformerRef.current?.getStage();
   if(!stage) return;
 
-  if(ctx.selectedId){
-    const selectedNode = stage.findOne(`#${ctx.selectedId}`)
-    if(selectedNode) {
-      tr.nodes([selectedNode])
-    } else {
-      tr.nodes([])
-  } 
-  }else {
-    tr.nodes([])
-  }
+  const nodes = ctx.selection?.selectionIds
+  .map(id => stage.findOne(`#${id}`)).filter(Boolean)
+
+  tr.nodes(nodes)
+
   tr.getLayer()?.batchDraw()
-},[ctx.selectedId])
+
+},[ctx.selection?.selectionIds])
 
 const allElements = drawingElement
     ? [...elements, drawingElement]
@@ -126,8 +126,14 @@ console.log("render", ctx.editingText)
                   >
                     <Layer>
                       {allElements?.map(element=>(
-                        <ElementRenderer key={element.id} element={element} selectedId= {ctx.selectedId}/>
+                        <ElementRenderer key={element.id} element={element} selection= {ctx.selection}/>
                         )
+                      )}
+                      {ctx.selection?.selectionRect && (
+                        <Rectangle
+                          element={ctx.selection?.selectionRect}
+                          isSelected={false}
+                        />
                       )}
                       <Transformer 
                         ref={transformerRef}

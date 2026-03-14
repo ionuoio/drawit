@@ -1,14 +1,42 @@
 import { tranformElement } from "./transformation/Transform";
 import type { BaseToolHandler } from "./BaseToolHandler";
+import { getElementBBox } from "../util/getElementBBox";
+import { intersect } from "../util/intersect";
+
+let startPoint: {x:number,y:number} | null = null
+let isMarqueeSelecting = false
 
 export const SelectionTool: BaseToolHandler = {
+
     onMouseDown(e, ctx) {
       const target = e.target
       const stage = target.getStage()
+      const pointer = stage?.getPointerPosition()
 
-      // 点击空白
+      if(!pointer) return
+
+      // 点击空白 开始框选！
       if(target === stage){
-        ctx.setSelectedId(null)
+        startPoint = pointer
+        isMarqueeSelecting = true
+
+        ctx.setSelection({
+          selectionIds: [],
+          selectionRect: {
+            id: "selection-rect",
+            type: "rectangle",
+            x: pointer.x,
+            y: pointer.y,
+            width: 0,
+            height: 0,
+            stroke: "blue",
+            scaleX:1,
+            scaleY:1,
+            rotation:0,
+          }
+          
+        })
+        console.log("点击到空白了！")
         return
       }
 
@@ -18,12 +46,80 @@ export const SelectionTool: BaseToolHandler = {
       }
 
       const id = target.id()
-
+      console.log("id：", id)
       if(!id) return
 
-      ctx.setSelectedId(id)
-    },
+      
+        ctx.setSelection({
+          selectionIds: [id],
+          selectionRect: null
+        })
+    
+  },
+    onMouseMove(e, ctx){
 
+    if(!isMarqueeSelecting || !startPoint) return
+
+    const stage = e.target.getStage()
+    const pointer = stage?.getPointerPosition()
+
+    if(!pointer) return
+
+    const x = Math.min(startPoint.x, pointer.x)
+    const y = Math.min(startPoint.y, pointer.y)
+
+    const width = Math.abs(pointer.x - startPoint.x)
+    const height = Math.abs(pointer.y - startPoint.y)
+
+      if(!ctx.selection) return
+
+      ctx.setSelection({
+        ...ctx.selection,
+        selectionRect:{
+          ...ctx.selection.selectionRect!,
+          x,
+          y,
+          width,
+          height
+        }
+      })
+  },
+  onMouseUp(_, ctx){
+    if(!ctx.selection){
+      isMarqueeSelecting = false
+      startPoint = null
+      return
+    }
+
+    if(!isMarqueeSelecting || !ctx.selection.selectionRect){
+      isMarqueeSelecting = false
+      startPoint = null
+      return
+    }
+
+    const rect = ctx.selection.selectionRect
+
+    const selectedIds: string[] = []
+
+    ctx.elements.forEach(el=>{
+
+      const bbox = getElementBBox(el)
+      const rectBBox = getElementBBox(rect)
+
+      if(bbox&&rectBBox&&intersect(rectBBox, bbox)){
+        selectedIds.push(el.id)
+      }
+
+    })
+
+    ctx.setSelection({
+      selectionIds: selectedIds,
+      selectionRect: null
+    })
+
+    startPoint = null
+    isMarqueeSelecting = false
+  },
     onDragEnd(e, ctx) {
         const node = e.target
         console.log("ondragend node", node)
@@ -53,24 +149,25 @@ export const SelectionTool: BaseToolHandler = {
         const node = e.currentTarget.nodes()
         console.log("nodes:",node)
         if(!node) return
-        const id = ctx.selectedId
+
+        const id = node.id()
         if(!id) return
 
         const el = ctx.elements.find(el=>el.id===id)
         if(!el) return
         
-        const scaleX = node.scaleX
-        const scaleY = node.scaleY
+        const scaleX = node.scaleX()
+        const scaleY = node.scaleY()
 
-        const rotation = node.rotation
+        const rotation = node.rotation()
 
-        const box = node.getClientRect
+        const box = node.getClientRect()
 
-        const newX = node.x;
-        const newY = node.y;
+        const newX = node.x();
+        const newY = node.y();
 
-        const ox = box.x + box.width / 2
-        const oy = box.y + box.height / 2
+        const ox = box.x() + box.width / 2
+        const oy = box.y() + box.height / 2
 
         let result = { ...el, x: newX, y: newY }; // 先把位置同步了
 

@@ -1,7 +1,7 @@
 import type { BoardElement } from "../element/element";
 import type { Tool } from "../element/element";
 import Konva from 'konva';
-import type { text } from "../type";
+import type { SelectionState, text } from "../type";
 
 export type ToolContext = {
   startPos: { x: number; y: number } | null;
@@ -18,8 +18,8 @@ export type ToolContext = {
   editingText: text | null;
   setEditingText: React.Dispatch<React.SetStateAction<text | null>>;
 
-  selectedId: string | null;
-  setSelectedId: React.Dispatch<React.SetStateAction<string | null>>;
+  selection: SelectionState | null;
+  setSelection: (update: Partial<SelectionState> | ((prev: SelectionState) => SelectionState)) => void;
 
   updateElementById : (
     id: string,

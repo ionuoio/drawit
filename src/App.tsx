@@ -5,7 +5,7 @@ import BottomControls from './layout/BottonControls';
 import CanvasBoard from './layout/CanvasBoard';
 import type { Tool } from './element/element';
 import type { BoardElement } from './element/element';
-import type { text } from './type';
+import type { text, SelectionState } from './type';
 
 
 function App() {
@@ -18,7 +18,24 @@ function App() {
 
   const [editingText, setEditingText] = useState<text|null>(null)
 
-  const [selectedId, setSelectedId] = useState<string|null>(null)
+  
+  const [selection, setSelectionState] = useState<SelectionState>({
+  selectionIds: [],
+  selectionRect: null,
+  });
+
+  const setSelection = (
+    update: Partial<SelectionState> | ((prev: SelectionState) => SelectionState)
+  ) => {
+    setSelectionState((prev) => {
+      // 如果 update 是函数，执行它
+      if (typeof update === "function") {
+        return update(prev);
+      }
+      // 如果 update 是对象，合并它
+      return { ...prev, ...update };
+    });
+  };
 
   const updateElementById = (
     id: string,  
@@ -42,10 +59,11 @@ const toolContext = useMemo(() => ({
     activeTool,
     editingText,
     setEditingText,
-    selectedId, 
-    setSelectedId,
+    selection,
+    setSelection,
     updateElementById 
-  }), [startPos, elements, drawingElement, activeTool, editingText, selectedId]);
+
+  }), [startPos, elements, drawingElement, activeTool, editingText, selection]);
 
   return (
     <div className="min-h-screen bg-gray-50 relative">
